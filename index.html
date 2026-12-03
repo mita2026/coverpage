@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>University Cover Page Generator</title>
 
 <style>
@@ -12,7 +13,7 @@ body{
 }
 
 .form{
-    max-width:600px;
+    max-width:700px;
     margin:20px auto;
     background:white;
     padding:20px;
@@ -46,22 +47,24 @@ button{
 
 .logo{
     width:120px;
-    margin-bottom:15px;
+    height:auto;
+    display:block;
+    margin:0 auto 20px;
 }
 
 .university{
-    font-size:48px;
+    font-size:40px;
     font-weight:bold;
 }
 
 .department{
     font-size:22px;
     font-style:italic;
-    margin-bottom:40px;
+    margin-bottom:30px;
 }
 
 .heading{
-    font-size:32px;
+    font-size:30px;
     font-weight:bold;
     margin:30px 0;
 }
@@ -72,7 +75,6 @@ button{
 
 .footer{
     margin-top:50px;
-    font-style:italic;
 }
 </style>
 </head>
@@ -83,104 +85,207 @@ button{
 
 <h2>Cover Page Generator</h2>
 
-<input type="text" id="logo" placeholder="Logo Image URL">
-<input type="text" id="university" placeholder="University Name">
+<label>University Name</label>
+
+<input
+type="text"
+id="university"
+list="universities"
+placeholder="Search University"
+value="Presidency University">
+
+<datalist id="universities">
+    <option value="Presidency University">
+    <option value="Daffodil International University">
+    <option value="North South University">
+    <option value="BRAC University">
+    <option value="East West University">
+    <option value="United International University">
+    <option value="American International University Bangladesh">
+    <option value="Independent University Bangladesh">
+    <option value="Bangladesh University of Professionals">
+    <option value="Ahsanullah University of Science and Technology">
+</datalist>
+
 <input type="text" id="department" placeholder="Department Name">
+
 <input type="text" id="courseTitle" placeholder="Course Title">
+
 <input type="text" id="courseCode" placeholder="Course Code">
 
 <input type="text" id="teacher" placeholder="Teacher Name">
+
 <input type="text" id="designation" placeholder="Teacher Designation">
 
 <input type="text" id="student" placeholder="Student Name">
+
 <input type="text" id="id" placeholder="Student ID">
+
 <input type="text" id="section" placeholder="Section">
 
 <input type="date" id="date">
 
-<button onclick="generate()">Generate Cover Page</button>
+<button onclick="generate()">
+Generate Cover Page
+</button>
 
 </div>
 
 <div class="cover" id="cover">
 
-<img id="coverLogo" class="logo">
+<img
+id="coverLogo"
+class="logo"
+src="https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg"
+alt="University Logo">
 
 <div class="university" id="uni"></div>
 
 <div class="department" id="dept"></div>
 
-<div class="heading">Assignment</div>
+<div class="heading">
+ASSIGNMENT
+</div>
 
-<p><b>Course Title:</b> <span id="ct"></span></p>
-<p><b>Course Code:</b> <span id="cc"></span></p>
+<p>
+<b>Course Title:</b>
+<span id="ct"></span>
+</p>
+
+<p>
+<b>Course Code:</b>
+<span id="cc"></span>
+</p>
 
 <div class="section">
-<h2>Submitted to:</h2>
+
+<h2>Submitted To</h2>
 
 <p><b id="teacherName"></b></p>
+
 <p id="teacherDes"></p>
+
 <p id="teacherDept"></p>
+
 <p id="teacherUni"></p>
+
 </div>
 
 <div class="section">
-<h2>Submitted by:</h2>
+
+<h2>Submitted By</h2>
 
 <p><b id="studentName"></b></p>
+
 <p>ID: <span id="studentId"></span></p>
+
 <p>Section: <span id="studentSection"></span></p>
+
 </div>
 
 <div class="footer">
+
 Date of Submission:
 <b id="submissionDate"></b>
-</div>
 
 </div>
 
+</div>
 <script>
+
+const universityLogos = {
+
+"Presidency University":
+"https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg",
+
+"Daffodil International University":
+"https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Daffodil_International_University_logo.svg/320px-Daffodil_International_University_logo.svg.png",
+
+"North South University":
+"https://upload.wikimedia.org/wikipedia/en/5/55/North_South_University_Monogram.svg",
+
+"BRAC University":
+"https://upload.wikimedia.org/wikipedia/en/4/42/BRAC_University_Logo.svg",
+
+"East West University":
+"https://upload.wikimedia.org/wikipedia/en/3/32/East_West_University_logo.png",
+
+"United International University":
+"https://upload.wikimedia.org/wikipedia/en/0/03/UIU_logo.png",
+
+"American International University Bangladesh":
+"https://upload.wikimedia.org/wikipedia/en/8/8b/AIUB_logo.svg",
+
+"Independent University Bangladesh":
+"https://upload.wikimedia.org/wikipedia/en/2/22/Independent_University%2C_Bangladesh_logo.png",
+
+"Bangladesh University of Professionals":
+"https://upload.wikimedia.org/wikipedia/en/2/26/BUP_logo.png",
+
+"Ahsanullah University of Science and Technology":
+"https://upload.wikimedia.org/wikipedia/en/6/6a/AUST_logo.png"
+
+};
+
+document.getElementById("university")
+.addEventListener("change", function(){
+
+    const selectedUniversity = this.value;
+
+    if(universityLogos[selectedUniversity]){
+        document.getElementById("coverLogo").src =
+        universityLogos[selectedUniversity];
+    }
+
+});
 
 function generate(){
 
-document.getElementById('cover').style.display='block';
+    document.getElementById("cover").style.display = "block";
 
-const uni=document.getElementById('university').value;
-const dept=document.getElementById('department').value;
+    const uni =
+    document.getElementById("university").value;
 
-document.getElementById('coverLogo').src=
-document.getElementById('logo').value;
+    if(universityLogos[uni]){
+        document.getElementById("coverLogo").src =
+        universityLogos[uni];
+    }
 
-document.getElementById('uni').innerText=uni;
-document.getElementById('dept').innerText=dept;
+    document.getElementById("uni").innerText = uni;
 
-document.getElementById('ct').innerText=
-document.getElementById('courseTitle').value;
+    document.getElementById("dept").innerText =
+    document.getElementById("department").value;
 
-document.getElementById('cc').innerText=
-document.getElementById('courseCode').value;
+    document.getElementById("ct").innerText =
+    document.getElementById("courseTitle").value;
 
-document.getElementById('teacherName').innerText=
-document.getElementById('teacher').value;
+    document.getElementById("cc").innerText =
+    document.getElementById("courseCode").value;
 
-document.getElementById('teacherDes').innerText=
-document.getElementById('designation').value;
+    document.getElementById("teacherName").innerText =
+    document.getElementById("teacher").value;
 
-document.getElementById('teacherDept').innerText=dept;
-document.getElementById('teacherUni').innerText=uni;
+    document.getElementById("teacherDes").innerText =
+    document.getElementById("designation").value;
 
-document.getElementById('studentName').innerText=
-document.getElementById('student').value;
+    document.getElementById("teacherDept").innerText =
+    "Department of " +
+    document.getElementById("department").value;
 
-document.getElementById('studentId').innerText=
-document.getElementById('id').value;
+    document.getElementById("teacherUni").innerText =
+    uni;
 
-document.getElementById('studentSection').innerText=
-document.getElementById('section').value;
+    document.getElementById("studentName").innerText =
+    document.getElementById("student").value;
 
-document.getElementById('submissionDate').innerText=
-document.getElementById('date').value;
+    document.getElementById("studentId").innerText =
+    document.getElementById("id").value;
 
+    document.getElementById("studentSection").innerText =
+    document.getElementById("section").value;
+
+    document.getElementById("submissionDate").innerText =
+    document.getElementById("date").value;
 }
 
 </script>
