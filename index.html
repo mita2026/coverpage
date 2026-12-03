@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>University Cover Page Generator</title>
+
+<style>
+body{
+    font-family:"Times New Roman",serif;
+    background:#f2f2f2;
+    padding:20px;
+}
+
+.form{
+    max-width:600px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:5px 0 15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#003366;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.cover{
+    width:800px;
+    margin:30px auto;
+    background:white;
+    border:2px solid black;
+    padding:50px;
+    text-align:center;
+    display:none;
+}
+
+.logo{
+    width:120px;
+    margin-bottom:15px;
+}
+
+.university{
+    font-size:48px;
+    font-weight:bold;
+}
+
+.department{
+    font-size:22px;
+    font-style:italic;
+    margin-bottom:40px;
+}
+
+.heading{
+    font-size:32px;
+    font-weight:bold;
+    margin:30px 0;
+}
+
+.section{
+    margin-top:40px;
+}
+
+.footer{
+    margin-top:50px;
+    font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form">
+
+<h2>Cover Page Generator</h2>
+
+<input type="text" id="logo" placeholder="Logo Image URL">
+<input type="text" id="university" placeholder="University Name">
+<input type="text" id="department" placeholder="Department Name">
+<input type="text" id="courseTitle" placeholder="Course Title">
+<input type="text" id="courseCode" placeholder="Course Code">
+
+<input type="text" id="teacher" placeholder="Teacher Name">
+<input type="text" id="designation" placeholder="Teacher Designation">
+
+<input type="text" id="student" placeholder="Student Name">
+<input type="text" id="id" placeholder="Student ID">
+<input type="text" id="section" placeholder="Section">
+
+<input type="date" id="date">
+
+<button onclick="generate()">Generate Cover Page</button>
+
+</div>
+
+<div class="cover" id="cover">
+
+<img id="coverLogo" class="logo">
+
+<div class="university" id="uni"></div>
+
+<div class="department" id="dept"></div>
+
+<div class="heading">Assignment</div>
+
+<p><b>Course Title:</b> <span id="ct"></span></p>
+<p><b>Course Code:</b> <span id="cc"></span></p>
+
+<div class="section">
+<h2>Submitted to:</h2>
+
+<p><b id="teacherName"></b></p>
+<p id="teacherDes"></p>
+<p id="teacherDept"></p>
+<p id="teacherUni"></p>
+</div>
+
+<div class="section">
+<h2>Submitted by:</h2>
+
+<p><b id="studentName"></b></p>
+<p>ID: <span id="studentId"></span></p>
+<p>Section: <span id="studentSection"></span></p>
+</div>
+
+<div class="footer">
+Date of Submission:
+<b id="submissionDate"></b>
+</div>
+
+</div>
+
+<script>
+
+function generate(){
+
+document.getElementById('cover').style.display='block';
+
+const uni=document.getElementById('university').value;
+const dept=document.getElementById('department').value;
+
+document.getElementById('coverLogo').src=
+document.getElementById('logo').value;
+
+document.getElementById('uni').innerText=uni;
+document.getElementById('dept').innerText=dept;
+
+document.getElementById('ct').innerText=
+document.getElementById('courseTitle').value;
+
+document.getElementById('cc').innerText=
+document.getElementById('courseCode').value;
+
+document.getElementById('teacherName').innerText=
+document.getElementById('teacher').value;
+
+document.getElementById('teacherDes').innerText=
+document.getElementById('designation').value;
+
+document.getElementById('teacherDept').innerText=dept;
+document.getElementById('teacherUni').innerText=uni;
+
+document.getElementById('studentName').innerText=
+document.getElementById('student').value;
+
+document.getElementById('studentId').innerText=
+document.getElementById('id').value;
+
+document.getElementById('studentSection').innerText=
+document.getElementById('section').value;
+
+document.getElementById('submissionDate').innerText=
+document.getElementById('date').value;
+
+}
+
+</script>
+
+</body>
+</html>
