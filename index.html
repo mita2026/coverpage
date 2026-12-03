@@ -6,6 +6,7 @@
 <title>University Cover Page Generator</title>
 
 <style>
+
 body{
     font-family:"Times New Roman",serif;
     background:#f2f2f2;
@@ -24,6 +25,7 @@ input{
     width:100%;
     padding:10px;
     margin:5px 0 15px;
+    box-sizing:border-box;
 }
 
 button{
@@ -36,49 +38,83 @@ button{
 }
 
 .cover{
-    width:800px;
-    margin:30px auto;
+    width:210mm;
+    height:297mm;
+    margin:20px auto;
     background:white;
     border:2px solid black;
-    padding:50px;
+    padding:10mm;
+    box-sizing:border-box;
     text-align:center;
     display:none;
+    overflow:hidden;
 }
 
 .logo{
-    width:120px;
-    height:auto;
+    width:80px;
     display:block;
-    margin:0 auto 20px;
+    margin:0 auto 15px;
 }
 
 .university{
-    font-size:40px;
+    font-size:24px;
     font-weight:bold;
 }
 
 .department{
-    font-size:22px;
-    font-style:italic;
-    margin-bottom:30px;
+    font-size:16px;
+    margin-bottom:20px;
 }
 
 .heading{
-    font-size:30px;
+    font-size:20px;
     font-weight:bold;
-    margin:30px 0;
+    margin:20px 0;
 }
 
 .section{
-    margin-top:40px;
+    margin-top:20px;
 }
 
 .footer{
-    margin-top:50px;
+    margin-top:20px;
 }
+
+@page{
+    size:A4;
+    margin:0;
+}
+
+@media print{
+
+    .form{
+        display:none !important;
+    }
+
+    button{
+        display:none !important;
+    }
+
+    body{
+        margin:0;
+        padding:0;
+        background:white;
+    }
+
+    .cover{
+        display:block !important;
+        width:210mm !important;
+        height:297mm !important;
+        margin:0 !important;
+        border:none !important;
+        padding:10mm !important;
+        overflow:hidden;
+        page-break-after:avoid;
+    }
+}
+
 </style>
 </head>
-
 <body>
 
 <div class="form">
@@ -91,20 +127,15 @@ button{
 type="text"
 id="university"
 list="universities"
-placeholder="Search University"
 value="Presidency University">
 
 <datalist id="universities">
-    <option value="Presidency University">
-    <option value="Daffodil International University">
-    <option value="North South University">
-    <option value="BRAC University">
-    <option value="East West University">
-    <option value="United International University">
-    <option value="American International University Bangladesh">
-    <option value="Independent University Bangladesh">
-    <option value="Bangladesh University of Professionals">
-    <option value="Ahsanullah University of Science and Technology">
+<option value="Presidency University">
+<option value="Daffodil International University">
+<option value="North South University">
+<option value="BRAC University">
+<option value="East West University">
+<option value="United International University">
 </datalist>
 
 <input type="text" id="department" placeholder="Department Name">
@@ -129,6 +160,10 @@ value="Presidency University">
 Generate Cover Page
 </button>
 
+<button onclick="window.print()">
+Print / Save PDF
+</button>
+
 </div>
 
 <div class="cover" id="cover">
@@ -136,10 +171,11 @@ Generate Cover Page
 <img
 id="coverLogo"
 class="logo"
-src="https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg"
-alt="University Logo">
+src="https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg">
 
-<div class="university" id="uni"></div>
+<div class="university" id="uni">
+Presidency University
+</div>
 
 <div class="department" id="dept"></div>
 
@@ -211,80 +247,68 @@ const universityLogos = {
 "https://upload.wikimedia.org/wikipedia/en/3/32/East_West_University_logo.png",
 
 "United International University":
-"https://upload.wikimedia.org/wikipedia/en/0/03/UIU_logo.png",
-
-"American International University Bangladesh":
-"https://upload.wikimedia.org/wikipedia/en/8/8b/AIUB_logo.svg",
-
-"Independent University Bangladesh":
-"https://upload.wikimedia.org/wikipedia/en/2/22/Independent_University%2C_Bangladesh_logo.png",
-
-"Bangladesh University of Professionals":
-"https://upload.wikimedia.org/wikipedia/en/2/26/BUP_logo.png",
-
-"Ahsanullah University of Science and Technology":
-"https://upload.wikimedia.org/wikipedia/en/6/6a/AUST_logo.png"
+"https://upload.wikimedia.org/wikipedia/en/0/03/UIU_logo.png"
 
 };
 
 document.getElementById("university")
-.addEventListener("change", function(){
+.addEventListener("change",function(){
 
-    const selectedUniversity = this.value;
+    const uni=this.value;
 
-    if(universityLogos[selectedUniversity]){
-        document.getElementById("coverLogo").src =
-        universityLogos[selectedUniversity];
+    if(universityLogos[uni]){
+        document.getElementById("coverLogo").src=
+        universityLogos[uni];
     }
 
 });
 
 function generate(){
 
-    document.getElementById("cover").style.display = "block";
+    document.getElementById("cover").style.display="block";
 
-    const uni =
+    const uni=
     document.getElementById("university").value;
 
     if(universityLogos[uni]){
-        document.getElementById("coverLogo").src =
+        document.getElementById("coverLogo").src=
         universityLogos[uni];
     }
 
-    document.getElementById("uni").innerText = uni;
+    document.getElementById("uni").innerText=uni;
 
-    document.getElementById("dept").innerText =
+    document.getElementById("dept").innerText=
     document.getElementById("department").value;
 
-    document.getElementById("ct").innerText =
+    document.getElementById("ct").innerText=
     document.getElementById("courseTitle").value;
 
-    document.getElementById("cc").innerText =
+    document.getElementById("cc").innerText=
     document.getElementById("courseCode").value;
 
-    document.getElementById("teacherName").innerText =
+    document.getElementById("teacherName").innerText=
     document.getElementById("teacher").value;
 
-    document.getElementById("teacherDes").innerText =
+    document.getElementById("teacherDes").innerText=
     document.getElementById("designation").value;
 
-    document.getElementById("teacherDept").innerText =
+    document.getElementById("teacherDept").innerText=
     "Department of " +
     document.getElementById("department").value;
 
-    document.getElementById("teacherUni").innerText =
+    document.getElementById("teacherUni").innerText=
     uni;
 
-    document.getElementById("studentName").innerText =
+    document.getElementById("studentName").innerText=
     document.getElementById("student").value;
 
-    document.getElementById("studentId").innerText =
+    document.getElementById("studentId").innerText=
     document.getElementById("id").value;
 
-    document.getElementById("studentSection").innerText =
+    document.getElementById("studentSection").innerText=
     document.getElementById("section").value;
 
-    document.getElementById("submissionDate").innerText =
+    document.getElementById("submissionDate").innerText=
     document.getElementById("date").value;
 }
 
