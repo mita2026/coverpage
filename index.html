@@ -1,448 +1,342 @@
-images/
-├── pu.png
-├── diu.png
-├── nsu.png
-├── brac.png
-├── ewu.png
-└── uiu.png
-<script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Cover Page Generator</title>
 
-const universityLogos = {
+<style>
 
-"Presidency University":"images/pu.png",
-
-"Daffodil International University":"images/diu.png",
-
-"North South University":"images/nsu.png",
-
-"BRAC University":"images/brac.png",
-
-"East West University":"images/ewu.png",
-
-"United International University":"images/uiu.png"
-
-};
-
-const universityDepartments = {
-
-"Presidency University":[
-"CSE","EEE","BBA","English","Law"
-],
-
-"Daffodil International University":[
-"CSE","Software Engineering","EEE","BBA","English"
-],
-
-"North South University":[
-"CSE","EEE","BBA","Economics","Architecture"
-],
-
-"BRAC University":[
-"CSE","EEE","BBA","Economics"
-],
-
-"East West University":[
-"CSE","EEE","BBA","Pharmacy"
-],
-
-"United International University":[
-"CSE","EEE","BBA"
-]
-
-};
-
-function updateDepartments(){
-
-    const university =
-    document.getElementById("university").value;
-
-    const department =
-    document.getElementById("department");
-
-    department.innerHTML = "";
-
-    universityDepartments[university]
-    .forEach(function(item){
-
-        const option =
-        document.createElement("option");
-
-        option.value = item;
-        option.textContent = item;
-
-        department.appendChild(option);
-
-    });
-
-    if(universityLogos[university]){
-
-        document.getElementById("coverLogo").src =
-        universityLogos[university];
-
-    }
-
+body{
+    font-family:"Times New Roman",serif;
+    background:#f2f2f2;
+    padding:20px;
 }
 
-function generate(){
-
-    const university =
-    document.getElementById("university").value ||
-    "Presidency University";
-
-    const department =
-    document.getElementById("department").value ||
-    "CSE";
-
-    const reportType =
-    document.getElementById("reportType").value;
-
-    const courseTitle =
-    document.getElementById("courseTitle").value ||
-    "Assignment";
-
-    const courseCode =
-    document.getElementById("courseCode").value ||
-    "CSE-000";
-
-    const teacher =
-    document.getElementById("teacher").value ||
-    "Teacher Name";
-
-    const designation =
-    document.getElementById("designation").value;
-
-    const student =
-    document.getElementById("student").value ||
-    "Student Name";
-
-    const studentId =
-    document.getElementById("id").value ||
-    "0000000";
-
-    const section =
-    document.getElementById("section").value ||
-    "A";
-
-    document.getElementById("cover")
-    .style.display = "block";
-
-    document.getElementById("reportHeading")
-    .innerText = reportType;
-
-    document.getElementById("uni")
-    .innerText = university;
-
-    document.getElementById("dept")
-    .innerText = department;
-
-    document.getElementById("ct")
-    .innerText = courseTitle;
-
-    document.getElementById("cc")
-    .innerText = courseCode;
-
-    document.getElementById("teacherName")
-    .innerText = teacher;
-
-    document.getElementById("teacherDes")
-    .innerText = designation;
-
-    document.getElementById("teacherDept")
-    .innerText =
-    "Department of " + department;
-
-    document.getElementById("teacherUni")
-    .innerText = university;
-
-    document.getElementById("studentName")
-    .innerText = student;
-
-    document.getElementById("studentId")
-    .innerText = studentId;
-
-    document.getElementById("studentDept")
-    .innerText = department;
-
-    document.getElementById("studentSection")
-    .innerText = section;
-
-    document.getElementById("coverLogo").src =
-    universityLogos[university];
-
-    const dateValue =
-    document.getElementById("date").value;
-
-    document.getElementById("submissionDate")
-    .innerText =
-    dateValue ?
-    new Date(dateValue)
-    .toLocaleDateString("en-GB")
-    :
-    new Date()
-    .toLocaleDateString("en-GB");
-
+.form{
+    max-width:700px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
 }
 
-function printCover(){
-
-    generate();
-
-    window.print();
-
+input{
+    width:100%;
+    padding:10px;
+    margin:5px 0 15px;
+    box-sizing:border-box;
 }
 
-window.onload = function(){
-
-    updateDepartments();
-
-};
-
-</script>
-<script>
-
-const universityLogos = {
-
-"Presidency University":"images/pu.png",
-
-"Daffodil International University":"images/diu.png",
-
-"North South University":"images/nsu.png",
-
-"BRAC University":"images/brac.png",
-
-"East West University":"images/ewu.png",
-
-"United International University":"images/uiu.png"
-
-};
-
-const universityDepartments = {
-
-"Presidency University":[
-"CSE","EEE","BBA","English","Law"
-],
-
-"Daffodil International University":[
-"CSE","Software Engineering","EEE","BBA","English"
-],
-
-"North South University":[
-"CSE","EEE","BBA","Economics","Architecture"
-],
-
-"BRAC University":[
-"CSE","EEE","BBA","Economics"
-],
-
-"East West University":[
-"CSE","EEE","BBA","Pharmacy"
-],
-
-"United International University":[
-"CSE","EEE","BBA"
-]
-
-};
-
-function updateDepartments(){
-
-    const university =
-    document.getElementById("university").value;
-
-    const department =
-    document.getElementById("department");
-
-    department.innerHTML = "";
-
-    universityDepartments[university]
-    .forEach(function(item){
-
-        const option =
-        document.createElement("option");
-
-        option.value = item;
-        option.textContent = item;
-
-        department.appendChild(option);
-
-    });
-
-    if(universityLogos[university]){
-
-        document.getElementById("coverLogo").src =
-        universityLogos[university];
-
-    }
-
+button{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    background:#003366;
+    color:white;
+    border:none;
+    cursor:pointer;
 }
 
-function generate(){
-
-    const university =
-    document.getElementById("university").value ||
-    "Presidency University";
-
-    const department =
-    document.getElementById("department").value ||
-    "CSE";
-
-    const reportType =
-    document.getElementById("reportType").value;
-
-    const courseTitle =
-    document.getElementById("courseTitle").value ||
-    "Assignment";
-
-    const courseCode =
-    document.getElementById("courseCode").value ||
-    "CSE-000";
-
-    const teacher =
-    document.getElementById("teacher").value ||
-    "Teacher Name";
-
-    const designation =
-    document.getElementById("designation").value;
-
-    const student =
-    document.getElementById("student").value ||
-    "Student Name";
-
-    const studentId =
-    document.getElementById("id").value ||
-    "0000000";
-
-    const section =
-    document.getElementById("section").value ||
-    "A";
-
-    document.getElementById("cover")
-    .style.display = "block";
-
-    document.getElementById("reportHeading")
-    .innerText = reportType;
-
-    document.getElementById("uni")
-    .innerText = university;
-
-    document.getElementById("dept")
-    .innerText = department;
-
-    document.getElementById("ct")
-    .innerText = courseTitle;
-
-    document.getElementById("cc")
-    .innerText = courseCode;
-
-    document.getElementById("teacherName")
-    .innerText = teacher;
-
-    document.getElementById("teacherDes")
-    .innerText = designation;
-
-    document.getElementById("teacherDept")
-    .innerText =
-    "Department of " + department;
-
-    document.getElementById("teacherUni")
-    .innerText = university;
-
-    document.getElementById("studentName")
-    .innerText = student;
-
-    document.getElementById("studentId")
-    .innerText = studentId;
-
-    document.getElementById("studentDept")
-    .innerText = department;
-
-    document.getElementById("studentSection")
-    .innerText = section;
-
-    document.getElementById("coverLogo").src =
-    universityLogos[university];
-
-    const dateValue =
-    document.getElementById("date").value;
-
-    document.getElementById("submissionDate")
-    .innerText =
-    dateValue ?
-    new Date(dateValue)
-    .toLocaleDateString("en-GB")
-    :
-    new Date()
-    .toLocaleDateString("en-GB");
-
+.cover{
+    width:210mm;
+    height:297mm;
+    margin:20px auto;
+    background:white;
+    border:2px solid black;
+    padding:15mm;
+    box-sizing:border-box;
+    text-align:center;
+    display:none;
 }
 
-function printCover(){
-
-    generate();
-
-    window.print();
-
+.logo{
+    width:80px;
+    margin-bottom:15px;
 }
 
-window.onload = function(){
+.university{
+    font-size:24px;
+    font-weight:bold;
+}
 
-    updateDepartments();
+.department{
+    font-size:18px;
+    margin-top:10px;
+}
 
-};
+.heading{
+    margin-top:30px;
+    font-size:20px;
+    font-weight:bold;
+}
 
-</script>
-<select id="department"></select>
-<select id="reportType">
+.section{
+    margin-top:35px;
+}
 
-<option>ASSIGNMENT</option>
+.footer{
+    margin-top:40px;
+}
 
-<option>LAB REPORT</option>
+</style>
+</head>
 
-<option>PROJECT REPORT</option>
+<body>
 
-<option>TERM PAPER</option>
+<div class="form">
 
-<option>CASE STUDY</option>
+<h2>Cover Page Generator</h2>
 
-</select>
+<input type="text"
+id="university"
+list="universities"
+value="Presidency University">
+
+<datalist id="universities">
+<option value="Presidency University">
+<option value="Daffodil International University">
+<option value="North South University">
+<option value="BRAC University">
+<option value="East West University">
+<option value="United International University">
+</datalist>
+
+<input type="text" id="department" placeholder="Department Name">
+<input type="text" id="courseTitle" placeholder="Course Title">
+<input type="text" id="courseCode" placeholder="Course Code">
+<input type="text" id="teacher" placeholder="Teacher Name">
+<input type="text" id="designation" placeholder="Teacher Designation">
+<input type="text" id="student" placeholder="Student Name">
+<input type="text" id="id" placeholder="Student ID">
+<input type="text" id="section" placeholder="Section">
+<input type="date" id="date">
+
+<button onclick="generate()">
+Generate Cover Page
+</button>
+
+<button onclick="printCover()">
+Print Cover Page
+</button>
+
+</div>
+
+<div class="cover" id="cover">
+
 <img
 id="coverLogo"
 class="logo"
-src="images/pu.png"
-alt="University Logo">
-<div
-class="heading"
-id="reportHeading">
+src="https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg">
+
+<div class="university" id="uni">
+Presidency University
+</div>
+
+<div class="department" id="dept"></div>
+
+<div class="heading">
 ASSIGNMENT
 </div>
-@page{
-    size:A4 portrait;
-    margin:0;
+
+<p>
+<b>Course Title:</b>
+<span id="ct"></span>
+</p>
+
+<p>
+<b>Course Code:</b>
+<span id="cc"></span>
+</p>
+
+<div class="section">
+
+<h2>Submitted To</h2>
+
+<p><b id="teacherName"></b></p>
+
+<p id="teacherDes"></p>
+
+<p id="teacherDept"></p>
+
+<p id="teacherUni"></p>
+
+</div>
+
+<div class="section">
+
+<h2>Submitted By</h2>
+
+<p><b id="studentName"></b></p>
+
+<p>ID: <span id="studentId"></span></p>
+
+<p>Section: <span id="studentSection"></span></p>
+
+</div>
+
+<div class="footer">
+Date of Submission:
+<b id="submissionDate"></b>
+</div>
+
+</div>
+<script>
+
+const universityLogos = {
+
+"Presidency University":
+"https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg",
+
+"Daffodil International University":
+"https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Daffodil_International_University_logo.svg/320px-Daffodil_International_University_logo.svg.png",
+
+"North South University":
+"https://upload.wikimedia.org/wikipedia/en/5/55/North_South_University_Monogram.svg",
+
+"BRAC University":
+"https://upload.wikimedia.org/wikipedia/en/4/42/BRAC_University_Logo.svg"
+
+};
+
+document.getElementById("university")
+.addEventListener("change",function(){
+
+    const uni=this.value;
+
+    if(universityLogos[uni]){
+        document.getElementById("coverLogo").src=
+        universityLogos[uni];
+    }
+
+});
+
+function generate(){
+
+    document.getElementById("cover").style.display="block";
+
+    const uni=
+    document.getElementById("university").value;
+
+    if(universityLogos[uni]){
+        document.getElementById("coverLogo").src=
+        universityLogos[uni];
+    }
+
+    document.getElementById("uni").innerText=uni;
+
+    document.getElementById("dept").innerText=
+    document.getElementById("department").value;
+
+    document.getElementById("ct").innerText=
+    document.getElementById("courseTitle").value;
+
+    document.getElementById("cc").innerText=
+    document.getElementById("courseCode").value;
+
+    document.getElementById("teacherName").innerText=
+    document.getElementById("teacher").value;
+
+    document.getElementById("teacherDes").innerText=
+    document.getElementById("designation").value;
+
+    document.getElementById("teacherDept").innerText=
+    "Department of " +
+    document.getElementById("department").value;
+
+    document.getElementById("teacherUni").innerText=
+    uni;
+
+    document.getElementById("studentName").innerText=
+    document.getElementById("student").value;
+
+    document.getElementById("studentId").innerText=
+    document.getElementById("id").value;
+
+    document.getElementById("studentSection").innerText=
+    document.getElementById("section").value;
+
+    document.getElementById("submissionDate").innerText=
+    document.getElementById("date").value;
 }
 
-@media print{
+function printCover(){
 
-    body *{
-        visibility:hidden;
-    }
+    const cover =
+    document.getElementById("cover").outerHTML;
 
-    #cover,
-    #cover *{
-        visibility:visible;
-    }
+    const win =
+    window.open("","","width=900,height=1200");
 
-    #cover{
-        position:absolute;
-        left:0;
-        top:0;
-        width:210mm;
-        min-height:297mm;
+    win.document.write(`
+    <html>
+    <head>
+    <title>Cover Page</title>
+
+    <style>
+
+    @page{
+        size:A4;
         margin:0;
-        border:none;
     }
 
+    body{
+        margin:0;
+        padding:0;
+        font-family:"Times New Roman",serif;
+    }
+
+    .cover{
+        width:210mm;
+        height:297mm;
+        padding:15mm;
+        box-sizing:border-box;
+        text-align:center;
+    }
+
+    .logo{
+        width:80px;
+        margin-bottom:15px;
+    }
+
+    .university{
+        font-size:24px;
+        font-weight:bold;
+    }
+
+    .heading{
+        margin-top:30px;
+        font-size:20px;
+        font-weight:bold;
+    }
+
+    .section{
+        margin-top:35px;
+    }
+
+    .footer{
+        margin-top:40px;
+    }
+
+    </style>
+
+    </head>
+
+    <body>
+    ${cover}
+    </body>
+
+    </html>
+    `);
+
+    win.document.close();
+
+    setTimeout(()=>{
+        win.print();
+    },500);
 }
 
+</script>
 
-
-
+</body>
+</html> code eita
