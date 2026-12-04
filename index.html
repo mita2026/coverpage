@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>University Cover Page Generator</title>
+<title>Presidency University Cover Page Generator</title>
 
 <style>
-    body{
+
+body{
     font-family:"Times New Roman",serif;
     background:#f2f2f2;
     padding:20px;
@@ -15,15 +16,20 @@
 .form{
     max-width:700px;
     margin:auto;
-    background:#fff;
+    background:white;
     padding:20px;
     border-radius:10px;
 }
 
-input,select{
+h2{
+    text-align:center;
+}
+
+input,
+select{
     width:100%;
     padding:10px;
-    margin:5px 0 15px;
+    margin:6px 0 15px;
     box-sizing:border-box;
 }
 
@@ -35,6 +41,7 @@ button{
     color:white;
     border:none;
     cursor:pointer;
+    border-radius:5px;
 }
 
 .cover{
@@ -44,14 +51,14 @@ button{
     background:white;
     border:2px solid black;
     padding:18mm;
-    display:none;
-    text-align:center;
     box-sizing:border-box;
+    text-align:center;
+    display:none;
 }
 
 .logo{
-    width:100px;
-    height:100px;
+    width:110px;
+    height:110px;
     object-fit:contain;
 }
 
@@ -62,7 +69,7 @@ button{
 
 .department{
     font-size:18px;
-    margin-top:10px;
+    margin-top:8px;
 }
 
 .heading{
@@ -72,10 +79,16 @@ button{
     text-decoration:underline;
 }
 
+.info{
+    text-align:left;
+    margin-top:25px;
+    line-height:1.8;
+}
+
 .two-column{
-    margin-top:50px;
     display:flex;
     justify-content:space-between;
+    margin-top:60px;
 }
 
 .box{
@@ -83,8 +96,33 @@ button{
     text-align:left;
 }
 
+.box h3{
+    text-align:center;
+    border-bottom:1px solid black;
+}
+
 .footer{
     margin-top:70px;
+    font-size:18px;
+}
+
+@media(max-width:768px){
+
+    .cover{
+        width:100%;
+        min-height:auto;
+        padding:20px;
+    }
+
+    .two-column{
+        display:block;
+    }
+
+    .box{
+        width:100%;
+        margin-bottom:30px;
+    }
+
 }
 
 @page{
@@ -94,97 +132,115 @@ button{
 
 @media print{
 
-body *{
-visibility:hidden;
+    body *{
+        visibility:hidden;
+    }
+
+    #cover,
+    #cover *{
+        visibility:visible;
+    }
+
+    #cover{
+        position:absolute;
+        left:0;
+        top:0;
+        width:210mm;
+        min-height:297mm;
+        margin:0;
+        border:none;
+    }
+
 }
 
-#cover,#cover *{
-visibility:visible;
-}
-
-#cover{
-position:absolute;
-left:0;
-top:0;
-width:210mm;
-margin:0;
-border:none;
-}
-
-}
-    </style>
+</style>
 </head>
+
 <body>
 
 <div class="form">
 
 <h2>Cover Page Generator</h2>
 
-<select id="university" onchange="updateDepartments()">
+<select id="department">
 
-<option value="Presidency University">
-Presidency University
+<option value="Computer Science and Engineering">
+Computer Science and Engineering (CSE)
 </option>
 
-<option value="Daffodil International University">
-Daffodil International University
+<option value="Electrical and Electronic Engineering">
+Electrical and Electronic Engineering (EEE)
 </option>
 
-<option value="North South University">
-North South University
+<option value="Business Administration">
+Business Administration (BBA)
+</option>
+
+<option value="Economics">
+Economics
+</option>
+
+<option value="English">
+English
+</option>
+
+<option value="Law">
+Law
+</option>
+
+<option value="Civil Engineering">
+Civil Engineering
 </option>
 
 </select>
-
-<select id="department"></select>
 
 <select id="reportType">
 
 <option>ASSIGNMENT</option>
-
 <option>LAB REPORT</option>
-
 <option>PROJECT REPORT</option>
-
-<option>CASE STUDY</option>
-
 <option>TERM PAPER</option>
+<option>CASE STUDY</option>
 
 </select>
 
-<input type="text" id="courseTitle"
+<input type="text"
+id="courseTitle"
 placeholder="Course Title">
 
-<input type="text" id="courseCode"
+<input type="text"
+id="courseCode"
 placeholder="Course Code">
 
-<input type="text" id="teacher"
+<input type="text"
+id="teacher"
 placeholder="Teacher Name">
 
 <select id="designation">
 
 <option>Lecturer</option>
-
 <option>Senior Lecturer</option>
-
 <option>Assistant Professor</option>
-
 <option>Associate Professor</option>
-
 <option>Professor</option>
+<option>Chairman</option>
 
 </select>
 
-<input type="text" id="student"
+<input type="text"
+id="student"
 placeholder="Student Name">
 
-<input type="text" id="id"
+<input type="text"
+id="id"
 placeholder="Student ID">
 
-<input type="text" id="section"
+<input type="text"
+id="section"
 placeholder="Section">
 
-<input type="date" id="date">
+<input type="date"
+id="date">
 
 <button onclick="generate()">
 Generate Cover Page
@@ -199,22 +255,27 @@ Print Cover Page
 <div class="cover" id="cover">
 
 <img
-id="coverLogo"
 class="logo"
-src="https://upload.wikimedia.org/wikipedia/en/thumb/0/04/Presidency_University%2C_Bangladesh_Logo.svg/512px-Presidency_University%2C_Bangladesh_Logo.svg.png">
+src="https://upload.wikimedia.org/wikipedia/en/thumb/0/04/Presidency_University%2C_Bangladesh_Logo.svg/512px-Presidency_University%2C_Bangladesh_Logo.svg.png"
+alt="Presidency University Logo">
 
-<div id="uni" class="university">
+<div class="university">
 Presidency University
 </div>
 
-<div id="dept" class="department">
-CSE
+<div class="department"
+id="dept">
+Computer Science and Engineering
 </div>
 
-<div id="reportHeading" class="heading">
+<div class="heading"
+id="reportHeading">
 ASSIGNMENT
 </div>
-    <p>
+
+<div class="info">
+
+<p>
 <b>Course Title:</b>
 <span id="ct"></span>
 </p>
@@ -224,21 +285,21 @@ ASSIGNMENT
 <span id="cc"></span>
 </p>
 
+</div>
+
 <div class="two-column">
 
 <div class="box">
 
 <h3>Submitted To</h3>
 
-<p>
-<b id="teacherName"></b>
-</p>
+<p><b id="teacherName"></b></p>
 
 <p id="teacherDes"></p>
 
 <p id="teacherDept"></p>
 
-<p id="teacherUni"></p>
+<p>Presidency University</p>
 
 </div>
 
@@ -246,14 +307,9 @@ ASSIGNMENT
 
 <h3>Submitted By</h3>
 
-<p>
-<b id="studentName"></b>
-</p>
+<p><b id="studentName"></b></p>
 
-<p>
-ID:
-<span id="studentId"></span>
-</p>
+<p>ID: <span id="studentId"></span></p>
 
 <p>
 Department:
@@ -277,73 +333,13 @@ Date of Submission:
 </div>
 
 </div>
-    <script>
 
-const universityLogos={
-
-"Presidency University":
-"https://upload.wikimedia.org/wikipedia/en/thumb/0/04/Presidency_University%2C_Bangladesh_Logo.svg/512px-Presidency_University%2C_Bangladesh_Logo.svg.png",
-
-"Daffodil International University":
-"https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Daffodil_International_University_logo.svg/320px-Daffodil_International_University_logo.svg.png",
-
-"North South University":
-"https://upload.wikimedia.org/wikipedia/en/thumb/5/55/North_South_University_Monogram.svg/512px-North_South_University_Monogram.svg.png"
-
-};
-
-const universityDepartments={
-
-"Presidency University":[
-"CSE","EEE","BBA","English","Law","Economics"
-],
-
-"Daffodil International University":[
-"CSE","Software Engineering","EEE","BBA","English","Law","Economics"
-],
-
-"North South University":[
-"CSE","EEE","BBA","Economics","Architecture","Law"
-]
-
-};
-
-function updateDepartments(){
-
-const university=
-document.getElementById("university").value;
-
-const department=
-document.getElementById("department");
-
-department.innerHTML="";
-
-universityDepartments[university]
-.forEach(function(item){
-
-const option=
-document.createElement("option");
-
-option.value=item;
-option.textContent=item;
-
-department.appendChild(option);
-
-});
-
-document.getElementById("coverLogo").src=
-universityLogos[university];
-
-}
+<script>
 
 function generate(){
 
 document.getElementById("cover")
 .style.display="block";
-
-document.getElementById("uni")
-.innerText=
-document.getElementById("university").value;
 
 document.getElementById("dept")
 .innerText=
@@ -356,17 +352,17 @@ document.getElementById("reportType").value;
 document.getElementById("ct")
 .innerText=
 document.getElementById("courseTitle").value
-||"Assignment";
+|| "Assignment";
 
 document.getElementById("cc")
 .innerText=
 document.getElementById("courseCode").value
-||"N/A";
+|| "N/A";
 
 document.getElementById("teacherName")
 .innerText=
 document.getElementById("teacher").value
-||"Teacher Name";
+|| "Teacher Name";
 
 document.getElementById("teacherDes")
 .innerText=
@@ -374,22 +370,18 @@ document.getElementById("designation").value;
 
 document.getElementById("teacherDept")
 .innerText=
-"Department of "+
+"Department of " +
 document.getElementById("department").value;
-
-document.getElementById("teacherUni")
-.innerText=
-document.getElementById("university").value;
 
 document.getElementById("studentName")
 .innerText=
 document.getElementById("student").value
-||"Student Name";
+|| "Student Name";
 
 document.getElementById("studentId")
 .innerText=
 document.getElementById("id").value
-||"000000";
+|| "000000";
 
 document.getElementById("studentDept")
 .innerText=
@@ -398,12 +390,19 @@ document.getElementById("department").value;
 document.getElementById("studentSection")
 .innerText=
 document.getElementById("section").value
-||"A";
+|| "A";
+
+const dateValue =
+document.getElementById("date").value;
 
 document.getElementById("submissionDate")
-.innerText=
-document.getElementById("date").value ||
-new Date().toLocaleDateString("en-GB");
+.innerText =
+dateValue ?
+new Date(dateValue)
+.toLocaleDateString("en-GB")
+:
+new Date()
+.toLocaleDateString("en-GB");
 
 }
 
@@ -414,18 +413,7 @@ window.print();
 
 }
 
-window.onload=function(){
-
-updateDepartments();
-
-};
-
 </script>
 
 </body>
 </html>
-
-    
-    
-    
-    
